@@ -1,7 +1,7 @@
 const config = require('../utils/config');
 const amqp = require('amqplib');
-const MusicService = require('../src/musicService');
-const MailSender = require('../src/mailSender');
+const MusicService = require('../src/MusicService');
+const MailSender = require('../src/MailSender');
 const Listener = require('../src/listener');
 
 const init = async () => {

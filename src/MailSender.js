@@ -5,7 +5,7 @@ class MailSender {
   constructor() {
     this._transporter = nodemailer.createTransport({
       host: config.smtp.host,
-      port: config.smtp.port,
+      port: Number(config.smtp.port),
       auth: {
         user: config.smtp.user,
         pass: config.smtp.pass,
@@ -14,6 +14,8 @@ class MailSender {
   }
 
   async sendEmail({ targetEmail, content }) {
+    const jsonBuffer = Buffer.from(content, 'utf-8');
+
     const message = {
       from: 'OpenMusic App <no-reply@openmusic.com>',
       to: targetEmail,
@@ -22,12 +24,14 @@ class MailSender {
       attachments: [
         {
           filename: 'playlists.json',
-          content,
+          content: jsonBuffer,
+          contentType: 'application/json',
+          contentDisposition: 'attachment',
         },
       ],
     };
 
-    await this._transporter.sendEmail(message);
+    return this._transporter.sendMail(message);
   }
 }
 

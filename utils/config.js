@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const getEnv = (key, defaultValue = undefined, { required = false } = {}) => {
   const value = process.env[key];
   if ((value === undefined || value === '') && required && defaultValue === undefined) {
